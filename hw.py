@@ -1,314 +1,182 @@
 """
-Exercise-1: is_prime
-Write a function "is_prime(n: int) -> bool" that takes an integer 'n' 
-and checks whether it is prime. Function should return a boolean value.
-
-Example:
-is_prime(7) -> True
-is_prime(10) -> False
+Exercise-1: Count unique elements
 """
 
-def is_prime(n: int) -> bool:
-    if n < 2:
-        return False
-    if n == 2:
-        return True
-    if n % 2 == 0:
-        return False
-    for i in range(3, int(n ** 0.5) + 1, 2):
-        if n % i == 0:
+def count_unique_elements(my_list: list) -> int:
+    return len(set(my_list))
+
+
+"""
+Exercise-2: Remove duplicates
+"""
+
+def remove_duplicates(my_list: list) -> list:
+    result = []
+    for item in my_list:
+        if item not in result:
+            result.append(item)
+    return result
+
+
+"""
+Exercise-3: Reverse a list
+"""
+
+def reverse_list(my_list: list) -> list:
+    return my_list[::-1]
+
+
+"""
+Exercise-4: Find the maximum value in a list
+"""
+
+def max_value(my_list: list) -> int:
+    return max(my_list)
+
+
+"""
+Exercise-5: Find the minimum value in a list
+"""
+
+def min_value(my_list: list) -> int:
+    return min(my_list)
+
+
+"""
+Exercise-6: Sum all values in a list
+"""
+
+def sum_values(my_list: list) -> int:
+    total = 0
+    for value in my_list:
+        total += value
+    return total
+
+
+"""
+Exercise-7: Find the average of a list
+"""
+
+def average(my_list: list) -> float:
+    if not my_list:
+        return 0.0
+    return sum_values(my_list) / len(my_list)
+
+
+"""
+Exercise-8: Find the index of an element in a list
+"""
+
+def find_index(my_list: list, element: int) -> int:
+    for index in range(len(my_list)):
+        if my_list[index] == element:
+            return index
+    return -1
+
+
+"""
+Exercise-9: Check if a list is sorted
+"""
+
+def is_sorted(my_list: list) -> bool:
+    for index in range(1, len(my_list)):
+        if my_list[index] < my_list[index - 1]:
             return False
     return True
 
-"""
-Exercise-2: nth_fibonacci
-Write a function "nth_fibonacci(n: int) -> int" that 
-takes an integer 'n' and returns the nth number in the Fibonacci sequence.
-
-Example:
-nth_fibonacci(6) -> 5
-nth_fibonacci(9) -> 21
-"""
-
-def nth_fibonacci(n: int) -> int:
-    if n <= 0:
-        return 0
-    a, b = 0, 1
-    for _ in range(n - 1):
-        a, b = b, a + b
-    return a
 
 """
-Exercise-3: factorial
-Write a function "factorial(n: int) -> int" that takes an integer 'n' and returns the factorial of 'n'.
-
-Example:
-factorial(5) -> 120
-factorial(6) -> 720
+Exercise-10: Count the frequency of an element in a list
 """
 
-def factorial(n: int) -> int:
-    result = 1
-    for i in range(2, n + 1):
-        result *= i
+def count_frequency(my_list: list, element: int) -> int:
+    count = 0
+    for value in my_list:
+        if value == element:
+            count += 1
+    return count
+
+
+"""
+Exercise-11: Find the mode of a list
+"""
+
+def find_mode(my_list: list) -> int:
+    if not my_list:
+        return None
+    counts = {}
+    for value in my_list:
+        counts[value] = counts.get(value, 0) + 1
+    return max(counts, key=counts.get)
+
+
+"""
+Exercise-12: Remove all occurrences of an element in a list
+"""
+
+def remove_all(my_list: list, element: int) -> list:
+    result = []
+    for value in my_list:
+        if value != element:
+            result.append(value)
     return result
 
-"""
-Exercise-4: count_vowels
-Write a function "count_vowels(s: str) -> int" that 
-takes a string 's' and returns the number of vowels in the string.
-
-Example:
-count_vowels("hello") -> 2
-count_vowels("world") -> 1
-"""
-
-def count_vowels(s: str) -> int:
-    vowels = "aeiouAEIOU"
-    return sum(1 for char in s if char in vowels)
 
 """
-Exercise-5: sum_of_digits
-Write a function "sum_of_digits(n: int) -> int" that 
-takes an integer 'n' and returns the sum of its digits.
-
-Example:
-sum_of_digits(12345) -> 15
-sum_of_digits(98765) -> 35
+Exercise-13: Rotate a list to the left by k positions
 """
 
-def sum_of_digits(n: int) -> int:
-    return sum(int(digit) for digit in str(abs(n)))
+def rotate_left(my_list: list, k: int) -> list:
+    if not my_list:
+        return []
+    k = k % len(my_list)
+    return my_list[k:] + my_list[:k]
 
 
 """
-Exercise-6: reverse_string
-Write a function "reverse_string(s: str) -> str" that takes a string 's' and returns the string reversed.
-
-Example:
-reverse_string("hello") -> "olleh"
-reverse_string("world") -> "dlrow"
+Exercise-14: Rotate a list to the right by k positions
 """
 
-def reverse_string(s: str) -> str:
-    return s[::-1]
-
-
-"""
-Exercise-7: sum_of_squares
-Write a function "sum_of_squares(n: int) -> int" that takes an integer 'n' and 
-returns the sum of squares of all integers from 1 to 'n'.
-
-Example:
-sum_of_squares(4) -> 30
-sum_of_squares(5) -> 55
-"""
-
-def sum_of_squares(n: int) -> int:
-    return sum(i * i for i in range(1, n + 1))
+def rotate_right(my_list: list, k: int) -> list:
+    if not my_list:
+        return []
+    k = k % len(my_list)
+    if k == 0:
+        return my_list[:]
+    return my_list[-k:] + my_list[:-k]
 
 
 """
-Exercise-8: collatz_sequence_length
-Write a function "collatz_sequence_length(n: int) -> int" that takes an 
-integer 'n' and returns the length of the Collatz sequence starting with 'n'.
-
-Example:
-collatz_sequence_length(6) -> 9
-collatz_sequence_length(27) -> 112
+Exercise-15: Find the intersection of two lists
 """
 
-def collatz_sequence_length(n: int) -> int:
-    if n < 1:
-        return 0
-    length = 1
-    while n != 1:
-        if n % 2 == 0:
-            n //= 2
-        else:
-            n = 3 * n + 1
-        length += 1
-    return length
+def find_intersection(list1: list, list2: list) -> list:
+    result = []
+    for value in list1:
+        if value in list2 and value not in result:
+            result.append(value)
+    return result
 
 
 """
-Exercise-9: is_leap_year
-Write a function "is_leap_year(year: int) -> bool" that takes an 
-integer 'year' and returns True if 'year' is a leap year, and False otherwise.
-
-Example:
-is_leap_year(2000) -> True
-is_leap_year(1900) -> False
+Exercise-16: Find the union of two lists
 """
 
-def is_leap_year(year: int) -> bool:
-    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)
+def find_union(list1: list, list2: list) -> list:
+    result = []
+    for value in list1 + list2:
+        if value not in result:
+            result.append(value)
+    return result
 
 
 """
-Exercise-10: count_words
-Write a function "count_words(s: str) -> int" that takes a string 's' and 
-returns the number of words in the string. Assume words are separated by spaces.
-
-Example:
-count_words("Hello world") -> 2
-count_words("This is a test") -> 4
+Exercise-17: Find the difference of two lists
 """
 
-def count_words(s: str) -> int:
-    return len(s.split())
-
-
-"""
-Exercise-11: is_palindrome
-Write a function "is_palindrome(s: str) -> bool" that takes a string 's' and 
-checks if the string is a palindrome. The function should return True if the 
-string is a palindrome, and False otherwise.
-
-Example:
-is_palindrome("racecar") -> True
-is_palindrome("hello") -> False
-"""
-
-def is_palindrome(s: str) -> bool:
-    return s == s[::-1]
-
-"""
-Exercise-12: sum_of_multiples
-Write a function "sum_of_multiples(n: int, x: int, y: int) -> int" that 
-takes three integers 'n', 'x', and 'y', and returns the sum of all the 
-numbers from 1 to 'n' (inclusive) that are multiples of 'x' or 'y'.
-
-Example:
-sum_of_multiples(10, 3, 5) -> 33
-sum_of_multiples(20, 7, 11) -> 168
-"""
-
-def sum_of_multiples(n: int, x: int, y: int) -> int:
-    return sum(i for i in range(1, n + 1) if i % x == 0 or i % y == 0)
-
-
-"""
-Exercise-13: gcd
-Write a function "gcd(a: int, b: int) -> int" that takes two integers 'a' and 'b', 
-and returns their greatest common divisor (GCD).
-
-Example:
-gcd(56, 98) -> 14
-gcd(27, 15) -> 3
-"""
-
-def gcd(a: int, b: int) -> int:
-    a, b = abs(a), abs(b)
-    while b:
-        a, b = b, a % b
-    return a
-
-
-"""
-Exercise-14: lcm
-Write a function "lcm(a: int, b: int) -> int" that takes two integers 'a' and 'b', 
-and returns their least common multiple (LCM).
-
-Example:
-lcm(5, 7) -> 35
-lcm(6, 8) -> 24
-"""
-
-def lcm(a: int, b: int) -> int:
-    if a == 0 or b == 0:
-        return 0
-    return abs(a * b) // gcd(a, b)
-
-
-"""
-Exercise-15: count_characters
-Write a function "count_characters(s: str, c: str) -> int" that 
-takes a string 's' and a character 'c', and returns the number of occurrences of 'c' in 's'.
-
-Example:
-count_characters("hello world", "l") -> 3
-count_characters("apple", "p") -> 2
-
-
-"""
-
-def count_characters(s: str, c: str) -> int:
-    return s.count(c)
-
-
-"""
-Exercise-16: digit_count
-Write a function "digit_count(n: int) -> int" that takes an 
-integer 'n' and returns the number of digits in 'n'.
-
-Example:
-digit_count(123) -> 3
-digit_count(4567) -> 4
-"""
-
-def digit_count(n: int) -> int:
-    return len(str(abs(n)))
-
-
-"""
-Exercise-17: is_power_of_two
-Write a function "is_power_of_two(n: int) -> bool" that takes an integer 'n' 
-and returns True if 'n' is a power of 2, and False otherwise.
-
-Example:
-is_power_of_two(8) -> True
-is_power_of_two(10) -> False
-"""
-
-def is_power_of_two(n: int) -> bool:
-    return n > 0 and (n & (n - 1)) == 0
-
-
-"""
-Exercise-18: sum_of_cubes
-Write a function "sum_of_cubes(n: int) -> int" that takes an integer 'n' 
-and returns the sum of the cubes of all numbers from 1 to 'n'.
-
-Example:
-sum_of_cubes(3) -> 36
-sum_of_cubes(4) -> 100
-"""
-
-def sum_of_cubes(n: int) -> int:
-    return sum(i ** 3 for i in range(1, n + 1))
-
-
-"""
-Exercise-19: is_perfect_square
-Write a function "is_perfect_square(n: int) -> bool" that takes an 
-integer 'n' and returns True if 'n' is a perfect square, and False otherwise.
-
-Example:
-is_perfect_square(9) -> True
-is_perfect_square(10) -> False
-"""
-
-def is_perfect_square(n: int) -> bool:
-    if n < 0:
-        return False
-    root = int(n ** 0.5)
-    return root * root == n or (root + 1) * (root + 1) == n
-
-
-"""
-Exercise-20: is_armstrong_number
-Write a function "is_armstrong_number(n: int) -> bool" that takes an 
-integer 'n' and returns True if 'n' is an Armstrong number, and False otherwise.
-
-Example:
-is_armstrong_number(153) -> True
-is_armstrong_number(370) -> True
-"""
-
-def is_armstrong_number(n: int) -> bool:
-    if n < 0:
-        return False
-    digits = str(n)
-    power = len(digits)
-    return sum(int(digit) ** power for digit in digits) == n
+def find_difference(list1: list, list2: list) -> list:
+    result = []
+    for value in list1:
+        if value not in list2:
+            result.append(value)
+    return result
